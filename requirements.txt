@@ -1,0 +1,13 @@
+# Base dependencies
+python-dotenv==1.0.1
+mcp>=1.0.0
+
+# IBM ADK dependencies
+ibm-watsonx-orchestrate
+ibm-watson
+ibm-cloud-sdk-core
+
+# FastAPI dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+pydantic>=2.9.0

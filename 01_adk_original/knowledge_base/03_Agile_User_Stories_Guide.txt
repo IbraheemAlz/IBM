@@ -1,0 +1,60 @@
+# AGILE USER STORIES & REQUIREMENTS GUIDE
+**TechNova Solutions**
+
+## 1. THE "INVEST" CRITERIA
+Every User Story must meet the INVEST standard before being added to a Sprint.
+*   **I**ndependent: Can be developed separately from other stories.
+*   **N**egotiable: Details are open to discussion, not a fixed contract.
+*   **V**aluable: Delivers value to the user or business.
+*   **E**stimable: The team can estimate the effort required.
+*   **S**mall: Can be completed within one Sprint (2 weeks).
+*   **T**estable: Has clear Acceptance Criteria.
+
+## 2. USER STORY TEMPLATE
+> **Title:** [Module] - [Feature Name]
+>
+> **Narrative:**
+> "As a **[Persona]**,
+> I want to **[Action]**,
+> So that **[Benefit/Value]**."
+
+### Example
+> **Title:** Profile - Avatar Upload
+> **Narrative:** "As a **Registered User**, I want to **upload a profile picture**, so that **I can personalize my account identity**."
+
+## 3. ACCEPTANCE CRITERIA (Gherkin Syntax)
+You MUST generate at least 3 scenarios for every story using Given/When/Then.
+
+### Scenario 1: Happy Path
+*   **Given** the user is on the Profile settings page
+*   **When** they select a valid JPG image under 2MB
+*   **Then** the image is uploaded successfully
+*   **And** the profile picture updates immediately
+
+### Scenario 2: Validation Error
+*   **Given** the user is on the Profile settings page
+*   **When** they select a PDF file
+*   **Then** the system displays an error "Invalid file format"
+*   **And** the upload is blocked
+
+### Scenario 3: Edge Case
+*   **Given** the user has no internet connection
+*   **When** they attempt to upload
+*   **Then** the system displays "Network Error, please retry"
+
+## 4. STORY POINT ESTIMATION (Fibonacci)
+Use this guide to estimate complexity (not just time).
+*   **1 Point**: Trivial change (Text update, Icon change).
+*   **2 Points**: Small task (Simple bug fix, minor UI tweak).
+*   **3 Points**: Medium task (New simple API endpoint, new form field).
+*   **5 Points**: Large task (New complex feature, database migration).
+*   **8 Points**: Very large (Needs breaking down).
+*   **13+ Points**: Too big! Split this story into smaller ones.
+
+## 5. DEFINITION OF READY (DoR)
+A story is "Ready" for development only when:
+1.  [ ] Title is clear.
+2.  [ ] Narrative follows the template.
+3.  [ ] Acceptance Criteria are defined (Happy/Negative/Edge).
+4.  [ ] UX Designs are attached (if frontend).
+5.  [ ] Dependencies are identified.

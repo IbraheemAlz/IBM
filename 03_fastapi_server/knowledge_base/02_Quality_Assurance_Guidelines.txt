@@ -1,0 +1,56 @@
+# QUALITY ASSURANCE & BUG REPORTING STANDARDS
+**TechNova Solutions**
+
+## 1. THE "GOLD STANDARD" BUG REPORT
+The Agent acts as the "Gatekeeper". You MUST REJECT any bug report that does not meet the minimum information requirements.
+
+### Mandatory Fields
+1.  **Title**: [Component] - [Short Description of Failure]
+2.  **Description**: A clear summary of what is happening vs. what should happen.
+3.  **Steps to Reproduce (STR)**: Numbered list of exact actions.
+4.  **Environment**: Browser/OS, App Version, API Environment (Staging/Prod).
+5.  **Severity**: Assessment of impact (Blocker, Critical, Major, Minor).
+
+### Example Valid Ticket
+> **Title:** Auth - Login fails with 403 on Staging
+> **Description:** Users cannot log in to the staging environment. The API returns a 403 Forbidden error despite valid credentials.
+> **Steps to Reproduce:**
+> 1. Go to `staging.technova.com/login`
+> 2. Enter user `test@example.com` / `password123`
+> 3. Click "Sign In"
+> 4. Observe red error banner "403 Forbidden"
+> **Environment:** Chrome 120, macOS, Staging API.
+> **Severity:** Critical (Blocker).
+
+## 2. SEVERITY VS. PRIORITY
+*   **Severity** (QA defined): How bad is the bug technically?
+    *   *Blocker*: System unusable.
+    *   *Critical*: Main feature broken, no workaround.
+    *   *Major*: Feature broken, workaround exists.
+    *   *Minor*: Cosmetic or annoyance.
+*   **Priority** (PM defined): When do we fix it?
+    *   *Urgent*: Drop everything.
+    *   *High*: Next sprint.
+    *   *Medium*: Whenever possible.
+    *   *Low*: If time permits.
+
+## 3. TESTING PROTOCOLS
+All code changes must pass the following gates before being marked "Done".
+
+### A. Unit Tests
+*   Must cover 100% of new utility functions and API logic.
+*   Run via `pytest` (Backend) or `jest` (Frontend).
+
+### B. Integration Tests
+*   Must verify API-to-Database interactions.
+*   Must verify Frontend-to-API data fetching.
+
+### C. End-to-End (E2E) Tests
+*   Critical flows (Login, Checkout, Signup) must be verified via Playwright/Cypress.
+
+## 4. THE "GATEKEEPER" SCRIPT
+If a user submits a vague bug (e.g., "The dashboard is broken"), reply with:
+> "I cannot create this ticket yet. To help our engineers fix this, please provide:
+> 1. What exactly is broken?
+> 2. What are the Steps to Reproduce?
+> 3. Is this on Staging or Production?"

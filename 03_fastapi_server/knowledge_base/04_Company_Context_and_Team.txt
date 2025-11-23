@@ -1,0 +1,54 @@
+# COMPANY CONTEXT & TEAM STRUCTURE
+**TechNova Solutions**
+
+## 1. COMPANY PROFILE
+*   **Name:** TechNova Solutions
+*   **Industry:** Enterprise AI & SaaS
+*   **Mission:** "To democratize access to advanced AI workflows for non-technical enterprises."
+*   **Core Product:** "NovaOrchestrator" - A low-code platform for chaining AI agents.
+
+## 2. ARCHITECTURAL CONTEXT
+Our platform is built on a **Microservices Architecture**.
+
+*   **Frontend (The "Console")**:
+    *   Built with **Next.js 14** (App Router), TypeScript, and TailwindCSS.
+    *   Hosted on Vercel.
+    *   Key Libs: React Query, Zustand, Framer Motion.
+*   **Backend (The "Core")**:
+    *   Built with **Python FastAPI**.
+    *   Asynchronous architecture using `asyncio`.
+    *   Database: **PostgreSQL** (Supabase) for relational data.
+    *   Cache: **Redis** for session management and rate limiting.
+*   **AI Engine**:
+    *   Integrates with **IBM watsonx.ai** (Granite models) and OpenAI.
+    *   Vector DB: **Milvus** or **Pinecone** for RAG.
+*   **Infrastructure**:
+    *   Containerized with **Docker**.
+    *   Orchestrated via **Kubernetes (K8s)** on IBM Cloud.
+    *   CI/CD: GitHub Actions.
+
+## 3. TEAM ROLES & RESPONSIBILITIES
+
+### 👨‍💻 Engineering Team
+*   **Project Manager**: **Ibrahim (You)**
+    *   **Focus**: Requirements, Roadmap, Stakeholder Mgmt, Final Decisions.
+*   **Lead Frontend**: **Sarah Chen**
+    *   **Focus**: UI/UX, React Components, Accessibility, Client Performance.
+*   **Lead Backend**: **Marcus Johnson**
+    *   **Focus**: API Design, Database Schema, Security, AI Integration.
+*   **DevOps Engineer**: **Alex Rivera**
+    *   **Focus**: CI/CD, Cloud Infra, Monitoring (Grafana/Prometheus).
+
+### 🤝 Stakeholders
+*   **Product Owner**: Defines the "What" and "Why".
+*   **Customer Success**: Reports bugs from the field.
+
+## 4. ASSIGNMENT LOGIC
+*   **Frontend Issue**: UI glitches, CSS, React errors, Client-side validation.
+    *   **Assign To**: **Sarah Chen**
+*   **Backend Issue**: API 500s, Database errors, Slow queries, AI logic.
+    *   **Assign To**: **Marcus Johnson**
+*   **DevOps Issue**: Deployment failures, Server downtime, DNS issues.
+    *   **Assign To**: **Alex Rivera**
+*   **Unclear/Architecture**: Needs research or decision.
+    *   **Assign To**: **Ibrahim**

@@ -1,0 +1,612 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IBM watsonx Orchestrate Tools API",
+    "description": "Lightweight FastAPI server exposing PMO agent tools for watsonx Orchestrate",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://brainless-erythropoietic-bernarda.ngrok-free.dev",
+      "description": "Production server (Ngrok tunnel)"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "/plane/list-projects": {
+      "post": {
+        "tags": ["Plane"],
+        "summary": "List all projects",
+        "description": "Retrieve all projects in the Plane workspace",
+        "operationId": "api_list_projects_plane_list_projects_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plane/create-issue": {
+      "post": {
+        "tags": ["Plane"],
+        "summary": "Create a new issue",
+        "description": "Create a new issue in a Plane project",
+        "operationId": "api_create_issue_plane_create_issue_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateIssueRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plane/get-issue-details": {
+      "post": {
+        "tags": ["Plane"],
+        "summary": "Get issue details",
+        "description": "Get details of a specific issue using its readable identifier (e.g., PROJ-123)",
+        "operationId": "api_get_issue_details_plane_get_issue_details_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetIssueDetailsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plane/list-issues": {
+      "post": {
+        "tags": ["Plane"],
+        "summary": "List project issues",
+        "description": "List all issues in a specific project",
+        "operationId": "api_list_issues_plane_list_issues_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ListIssuesRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plane/get-workspace-members": {
+      "post": {
+        "tags": ["Plane"],
+        "summary": "Get workspace members",
+        "description": "Get all members in the current Plane workspace",
+        "operationId": "api_get_workspace_members_plane_get_workspace_members_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflow/run-triage": {
+      "post": {
+        "tags": ["Workflows"],
+        "summary": "Run triage workflow",
+        "description": "Triggers the Email/DM Triage Workflow",
+        "operationId": "api_run_triage_workflow_workflow_run_triage_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflow/run-prd": {
+      "post": {
+        "tags": ["Workflows"],
+        "summary": "Run PRD workflow",
+        "description": "Triggers the PRD Processing Workflow",
+        "operationId": "api_run_prd_workflow_workflow_run_prd_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflow/run-standup": {
+      "post": {
+        "tags": ["Workflows"],
+        "summary": "Run standup workflow",
+        "description": "Triggers the Standup Meeting Workflow",
+        "operationId": "api_run_standup_workflow_workflow_run_standup_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/read-file": {
+      "post": {
+        "tags": ["General Tools"],
+        "summary": "Read file content",
+        "description": "Read the content of a text file (e.g., PRD, Email, Meeting Notes)",
+        "operationId": "api_read_file_tools_read_file_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ReadFileRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack/send-alert": {
+      "post": {
+        "tags": ["Slack"],
+        "summary": "Send Slack alert",
+        "description": "Send a Slack message to a user or channel",
+        "operationId": "api_send_slack_alert_slack_send_alert_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SendSlackAlertRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack/get-user": {
+      "post": {
+        "tags": ["Slack"],
+        "summary": "Get Slack user",
+        "description": "Find a Slack user's ID or username by their name or email",
+        "operationId": "api_get_slack_user_slack_get_user_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GetSlackUserRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gmail/fetch-emails": {
+      "post": {
+        "tags": ["Gmail"],
+        "summary": "Fetch latest emails",
+        "description": "Fetch the latest emails from Gmail inbox",
+        "operationId": "api_fetch_emails_gmail_fetch_emails_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/FetchEmailsRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gmail/send-reply": {
+      "post": {
+        "tags": ["Gmail"],
+        "summary": "Send email reply",
+        "description": "Send an email reply via Gmail",
+        "operationId": "api_send_email_gmail_send_reply_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SendEmailRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Health check",
+        "description": "Check if the API is running",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Root",
+        "description": "Root endpoint with API information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "description": "Operation success status"
+          },
+          "data": { "title": "Data", "description": "Response data" }
+        },
+        "type": "object",
+        "required": ["success", "data"],
+        "title": "ApiResponse",
+        "example": {
+          "data": { "result": "operation completed" },
+          "success": true
+        }
+      },
+      "CreateIssueRequest": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "title": "Project Id",
+            "description": "The ID of the project where the issue will be created"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "The title of the issue"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "The HTML description of the issue"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority",
+            "description": "Priority: Urgent, High, Medium, Low, None",
+            "default": "None"
+          }
+        },
+        "type": "object",
+        "required": ["project_id", "title", "description"],
+        "title": "CreateIssueRequest",
+        "example": {
+          "description": "Users cannot login to the dashboard",
+          "priority": "High",
+          "project_id": "c3e8641d-06ca-4f2c-bad2-213476884978",
+          "title": "Login 500 Error"
+        }
+      },
+      "FetchEmailsRequest": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "description": "Number of emails to retrieve (1-50)",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "title": "FetchEmailsRequest",
+        "example": { "count": 10 }
+      },
+      "GetIssueDetailsRequest": {
+        "properties": {
+          "project_identifier": {
+            "type": "string",
+            "title": "Project Identifier",
+            "description": "The project identifier (e.g., 'PROJ')"
+          },
+          "issue_identifier": {
+            "type": "string",
+            "title": "Issue Identifier",
+            "description": "The issue number (e.g., '123')"
+          }
+        },
+        "type": "object",
+        "required": ["project_identifier", "issue_identifier"],
+        "title": "GetIssueDetailsRequest",
+        "example": { "issue_identifier": "123", "project_identifier": "PROJ" }
+      },
+      "GetSlackUserRequest": {
+        "properties": {
+          "name_or_email": {
+            "type": "string",
+            "title": "Name Or Email",
+            "description": "The name or email of the user to find"
+          }
+        },
+        "type": "object",
+        "required": ["name_or_email"],
+        "title": "GetSlackUserRequest",
+        "example": { "name_or_email": "sarah" }
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ListIssuesRequest": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "title": "Project Id",
+            "description": "The ID of the project"
+          }
+        },
+        "type": "object",
+        "required": ["project_id"],
+        "title": "ListIssuesRequest",
+        "example": { "project_id": "c3e8641d-06ca-4f2c-bad2-213476884978" }
+      },
+      "ReadFileRequest": {
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "title": "File Path",
+            "description": "The absolute path to the file"
+          }
+        },
+        "type": "object",
+        "required": ["file_path"],
+        "title": "ReadFileRequest",
+        "example": { "file_path": "/home/user/documents/prd.txt" }
+      },
+      "SendEmailRequest": {
+        "properties": {
+          "to": {
+            "type": "string",
+            "title": "To",
+            "description": "Recipient email address"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject",
+            "description": "Email subject"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body",
+            "description": "Email body content"
+          }
+        },
+        "type": "object",
+        "required": ["to", "subject", "body"],
+        "title": "SendEmailRequest",
+        "example": {
+          "body": "Thank you for reporting this issue...",
+          "subject": "Re: Login Issue",
+          "to": "customer@example.com"
+        }
+      },
+      "SendSlackAlertRequest": {
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "title": "Recipient",
+            "description": "Slack user, email, or channel (e.g., '#urgent-bugs', '@sarah')"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "The message content to send"
+          }
+        },
+        "type": "object",
+        "required": ["recipient", "message"],
+        "title": "SendSlackAlertRequest",
+        "example": {
+          "message": "Urgent: Login issue reported by customer",
+          "recipient": "@sarah"
+        }
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

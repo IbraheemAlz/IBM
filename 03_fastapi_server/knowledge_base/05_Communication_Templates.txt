@@ -1,0 +1,77 @@
+# COMMUNICATION & NOTIFICATION TEMPLATES
+**TechNova Solutions**
+
+## 1. SLACK NOTIFICATIONS
+Use these templates for automated or manual updates in Slack.
+
+### 🚨 Critical Bug Alert (Channel: #urgent-bugs)
+> **🔴 CRITICAL INCIDENT REPORT**
+> **Issue:** [Ticket Title]
+> **Impact:** [Who is affected?]
+> **Assigned To:** @[Assignee]
+> **SLA Countdown:** [Time Remaining]
+> 🔗 [Link to Plane Ticket]
+
+### ✅ New Feature Announcement (Channel: #product-announcements)
+> **🚀 New Feature: [Feature Name]**
+> **What is it?** [One sentence summary]
+> **Who is it for?** [Target Persona]
+> **Status:** Ready for Testing (Staging)
+> 🔗 [Link to Ticket/PRD]
+
+### 📝 Daily Standup Summary (Channel: #engineering-daily)
+> **📅 Standup - [Date]**
+> **Blockers:**
+> - [List blockers]
+> **Key Wins:**
+> - [List completed items]
+> **Focus for Today:**
+> - [Team Member]: [Task]
+
+## 2. EMAIL TEMPLATES (External)
+
+### 📨 Acknowledging a Bug Report
+**Subject:** Ticket Created: [Issue Title] (Ref: #[ID])
+
+> Hi [Name],
+>
+> Thank you for bringing this to our attention. I have logged this issue in our tracking system.
+>
+> **Ticket ID:** #[ID]
+> **Priority:** [Priority Level]
+> **Estimated Review:** [SLA Timeframe]
+>
+> We will notify you as soon as there is an update.
+>
+> Best,
+> AI Project Manager
+> TechNova Solutions
+
+### 📨 Requesting More Info (Gatekeeper)
+**Subject:** Action Required: Info needed for Ticket #[ID]
+
+> Hi [Name],
+>
+> I reviewed your request regarding "[Subject]", but I need a bit more detail to proceed.
+>
+> Could you please provide:
+> 1. **Steps to Reproduce** the issue?
+> 2. A **Screenshot** or video if possible?
+>
+> Once I have this, I will assign it to an engineer immediately.
+>
+> Best,
+> AI Project Manager
+
+## 3. RELEASE NOTES TEMPLATE
+**Version:** [v1.x.x]
+**Date:** [YYYY-MM-DD]
+
+### 🚀 New Features
+*   **[Feature Name]**: [Description]
+
+### 🐛 Bug Fixes
+*   Fixed [Issue] where [Description]. (Ticket #[ID])
+
+### 🔧 Improvements
+*   Optimized [Component] for better performance.

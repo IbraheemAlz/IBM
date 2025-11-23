@@ -1,0 +1,25 @@
+spec_version: v1
+type: knowledge_base
+name: technova_pmo_kb
+description: >
+  Comprehensive guide on PMO SOPs, QA standards, Agile methodologies, 
+  Team Context, and Communication templates for TechNova Solutions.
+
+conversational_search:
+  enabled: true
+  citations:
+    citation_title: "Source Document"
+    citations_shown: 3
+  confidence_thresholds:
+    retrieval_confidence_threshold: low
+    response_confidence_threshold: high
+  query_rewrite:
+    enabled: true
+    model_id: "ibm/granite-3-8b-instruct"
+
+documents:
+  - path: ../../knowledge_base/01_PMO_Standard_Operating_Procedures.txt
+  - path: ../../knowledge_base/02_Quality_Assurance_Guidelines.txt
+  - path: ../../knowledge_base/03_Agile_User_Stories_Guide.txt
+  - path: ../../knowledge_base/04_Company_Context_and_Team.txt
+  - path: ../../knowledge_base/05_Communication_Templates.txt
